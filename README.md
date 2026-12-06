@@ -1,5 +1,7 @@
 # Kubernetes Platform Intelligence
 
+
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![CI](https://github.com/sunkaradp/k8s-platform-intelligence/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sunkaradp/k8s-platform-intelligence/actions/workflows/ci.yml)
 
 A Kubernetes operator experiment for estimating node memory pressure from Prometheus time-series data and surfacing an early warning through native Kubernetes Events.
