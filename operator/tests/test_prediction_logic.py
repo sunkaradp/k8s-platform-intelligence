@@ -7,6 +7,14 @@ class PredictionLogicTests(unittest.TestCase):
     def test_linear_slope_returns_bytes_per_second(self):
         self.assertAlmostEqual(linear_slope([0, 10, 20], [100, 80, 60]), -2.0)
 
+    def test_linear_slope_rejects_mismatched_sample_lengths(self):
+        with self.assertRaisesRegex(ValueError, "same number of samples"):
+            linear_slope([0, 1, 2], [10, 8])
+
+    def test_linear_slope_rejects_non_finite_samples(self):
+        with self.assertRaisesRegex(ValueError, "must be finite"):
+            linear_slope([0, 1, 2], [10, float("nan"), 6])
+
     def test_linear_slope_handles_insufficient_samples(self):
         self.assertEqual(linear_slope([1], [10]), 0.0)
 
