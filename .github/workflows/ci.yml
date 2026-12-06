@@ -24,3 +24,13 @@ jobs:
       - name: Run prediction logic tests
         working-directory: operator
         run: python -m unittest discover -s tests -v
+
+  helm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+      - name: Lint and render Helm chart
+        run: |
+          helm lint charts/k8s-platform-intelligence
+          helm template platform-intelligence charts/k8s-platform-intelligence > /tmp/platform-intelligence.yaml
