@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: platform-intelligence-operator
-  namespace: platform-intelligence
+  namespace: {{ .Values.operator.namespace }}
 spec:
   replicas: 1
   selector:
@@ -20,8 +20,8 @@ spec:
           type: RuntimeDefault
       containers:
         - name: operator
-          image: platform-intelligence-operator:dev
-          imagePullPolicy: IfNotPresent
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default \"dev\" }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -29,11 +29,11 @@ spec:
               drop: ["ALL"]
           env:
             - name: PINT_NAMESPACE
-              value: "platform-intelligence"
+              value: {{ .Values.operator.namespace | quote }}
             - name: PROM_URL
-              value: "http://prom-prometheus-server.monitoring.svc:80"
+              value: {{ .Values.prometheus.url | quote }}
             - name: CHECK_INTERVAL_SEC
-              value: "60"
+              value: {{ .Values.operator.checkIntervalSec | quote }}
           ports:
             - name: metrics
               containerPort: 8000
