@@ -69,6 +69,10 @@ def prom_query_range(query: str, start_ts: float, end_ts: float, step: int):
 
 def linear_slope(xs: List[float], ys: List[float]) -> float:
     """Simple least-squares slope dy/dx."""
+    if len(xs) != len(ys):
+        raise ValueError("xs and ys must contain the same number of samples")
+    if any(not (float("-inf") < float(value) < float("inf")) for value in [*xs, *ys]):
+        raise ValueError("slope samples must be finite")
     n = len(xs)
     if n < 2:
         return 0.0
