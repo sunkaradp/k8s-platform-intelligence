@@ -34,3 +34,17 @@ jobs:
         run: |
           helm lint charts/k8s-platform-intelligence
           helm template platform-intelligence charts/k8s-platform-intelligence > /tmp/platform-intelligence.yaml
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build operator image
+        run: docker build --pull -t k8s-platform-intelligence-operator:ci ./operator
+      - name: Scan operator image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: k8s-platform-intelligence-operator:ci
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
