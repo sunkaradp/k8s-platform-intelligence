@@ -4,9 +4,9 @@ RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && apt-get purge -y --auto-remove python3-setuptools \
     && rm -rf /var/lib/apt/lists/*
-RUN python -m pip install --no-cache-dir --upgrade pip setuptools wheel
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt \
+RUN python -m pip install --no-cache-dir --upgrade pip setuptools wheel \
+    && pip install --no-cache-dir -r requirements.txt \
     && find /usr/local/lib/python3.11/site-packages -maxdepth 1 \( -name 'setuptools' -o -name 'setuptools-*.dist-info' -o -name 'pkg_resources' \) -exec rm -rf {} +
 COPY app ./app
 RUN useradd -u 10001 -m appuser
